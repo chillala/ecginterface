@@ -22,6 +22,366 @@
      <height>480</height>
     </rect>
    </property>
+   <property name="styleSheet">
+    <string notr="true">
+/* ==================================================
+   TEMA HMI ECG INTERFACE
+   TAB 1 - LIVE MEASUREMENT
+   TAB 2 - FILTER
+   TAB 3 - GENERATE ECG SYNTHETIC
+   TAB 4 - QRS VARIATION
+   ================================================== */
+
+
+/* ==================================================
+   TAB 1 - LIVE MEASUREMENT
+   ================================================== */
+
+QWidget#tab {
+    background-color: #F1F5F9;
+    color: #334155;
+}
+
+/* PANEL */
+QWidget#tab QGroupBox {
+    background-color: #FFFFFF;
+    color: #183B63;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+}
+
+QWidget#tab QGroupBox::title {
+    color: #183B63;
+}
+
+/* LABEL */
+QWidget#tab QLabel {
+    color: #334155;
+    background-color: transparent;
+}
+
+QWidget#tab QLabel#label_16 {
+    color: #183B63;
+}
+
+QWidget#tab QLabel#label_17,
+QWidget#tab QLabel#label_18 {
+    color: #64748B;
+}
+
+QWidget#tab QLabel#label_19 {
+    color: #DC2626;
+}
+
+/* RADIO BUTTON */
+QWidget#tab QRadioButton {
+    color: #334155;
+    background-color: transparent;
+}
+
+QWidget#tab QRadioButton::indicator:unchecked {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+    border-radius: 7px;
+}
+
+QWidget#tab QRadioButton::indicator:checked {
+    background-color: #2563EB;
+    border: 2px solid #2563EB;
+    border-radius: 7px;
+}
+
+/* TOMBOL */
+QWidget#tab QPushButton {
+    background-color: #E2E8F0;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+}
+
+QWidget#tab QPushButton#pushButton_4 {
+    background-color: #16A34A;
+    color: #FFFFFF;
+    border: 1px solid #15803D;
+}
+
+QWidget#tab QPushButton#pushButton_5 {
+    background-color: #DC2626;
+    color: #FFFFFF;
+    border: 1px solid #B91C1C;
+}
+
+QWidget#tab QPushButton#pushButton_6 {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #1D4ED8;
+}
+
+/* GRAFIK ECG */
+QWidget#tab QWidget#widget_2,
+QWidget#tab QWidget#widget_3 {
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+}
+
+
+/* ==================================================
+   TAB 2 - FILTER
+   ================================================== */
+
+QWidget#tab_2 {
+    background-color: #F1F5F9;
+    color: #334155;
+}
+
+/* PANEL */
+QWidget#tab_2 QGroupBox {
+    background-color: #FFFFFF;
+    color: #183B63;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+}
+
+QWidget#tab_2 QGroupBox::title {
+    color: #183B63;
+}
+
+/* LABEL */
+QWidget#tab_2 QLabel {
+    color: #334155;
+    background-color: transparent;
+}
+
+/* RADIO BUTTON */
+QWidget#tab_2 QRadioButton {
+    color: #334155;
+    background-color: transparent;
+}
+
+QWidget#tab_2 QRadioButton::indicator:unchecked {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+    border-radius: 7px;
+}
+
+QWidget#tab_2 QRadioButton::indicator:checked {
+    background-color: #2563EB;
+    border: 2px solid #2563EB;
+    border-radius: 7px;
+}
+
+/* INPUT PARAMETERS */
+QWidget#tab_2 QSpinBox,
+QWidget#tab_2 QDoubleSpinBox,
+QWidget#tab_2 QLineEdit {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+}
+
+/* SLIDER */
+QWidget#tab_2 QSlider::groove:horizontal {
+    background-color: #CBD5E1;
+    height: 5px;
+    border-radius: 2px;
+}
+
+QWidget#tab_2 QSlider::handle:horizontal {
+    background-color: #2563EB;
+    width: 14px;
+    margin: -5px 0;
+    border-radius: 4px;
+}
+
+/* BUTTON */
+QWidget#tab_2 QPushButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #1D4ED8;
+    border-radius: 5px;
+}
+
+QWidget#tab_2 QPushButton:hover {
+    background-color: #1D4ED8;
+}
+
+
+/* ==================================================
+   TAB 3 - GENERATE ECG SYNTHETIC
+   ================================================== */
+
+QWidget#tab_3 {
+    background-color: #F1F5F9;
+    color: #334155;
+}
+
+/* PANEL */
+QWidget#tab_3 QGroupBox {
+    background-color: #FFFFFF;
+    color: #183B63;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+}
+
+QWidget#tab_3 QGroupBox::title {
+    color: #183B63;
+}
+
+/* LABEL */
+QWidget#tab_3 QLabel {
+    color: #334155;
+    background-color: transparent;
+}
+
+/* INPUT */
+QWidget#tab_3 QLineEdit,
+QWidget#tab_3 QSpinBox,
+QWidget#tab_3 QDoubleSpinBox {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+}
+
+/* TABLE */
+QWidget#tab_3 QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F8FAFC;
+    color: #334155;
+    gridline-color: #CBD5E1;
+    border: 1px solid #CBD5E1;
+    selection-background-color: #DBEAFE;
+    selection-color: #183B63;
+}
+
+/* TABLE HEADER */
+QWidget#tab_3 QHeaderView::section {
+    background-color: #E2E8F0;
+    color: #183B63;
+    border: 1px solid #CBD5E1;
+}
+
+/* BUTTON */
+QWidget#tab_3 QPushButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #1D4ED8;
+    border-radius: 5px;
+}
+
+QWidget#tab_3 QPushButton:hover {
+    background-color: #1D4ED8;
+}
+
+/* CHECKBOX */
+QWidget#tab_3 QCheckBox {
+    color: #334155;
+    background-color: transparent;
+}
+
+QWidget#tab_3 QCheckBox::indicator:checked {
+    background-color: #2563EB;
+    border: 1px solid #1D4ED8;
+}
+
+QWidget#tab_3 QCheckBox::indicator:unchecked {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+}
+
+
+/* ==================================================
+   TAB 4 - QRS VARIATION
+   ================================================== */
+
+QWidget#tab_4 {
+    background-color: #F1F5F9;
+    color: #334155;
+}
+
+/* PANEL */
+QWidget#tab_4 QGroupBox {
+    background-color: #FFFFFF;
+    color: #183B63;
+    border: 1px solid #CBD5E1;
+    border-radius: 6px;
+}
+
+QWidget#tab_4 QGroupBox::title {
+    color: #183B63;
+}
+
+/* LABEL */
+QWidget#tab_4 QLabel {
+    color: #334155;
+    background-color: transparent;
+}
+
+/* COMBO BOX */
+QWidget#tab_4 QComboBox {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+}
+
+QWidget#tab_4 QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #334155;
+    selection-background-color: #DBEAFE;
+    selection-color: #183B63;
+}
+
+/* INPUT PR &amp; QT */
+QWidget#tab_4 QLineEdit,
+QWidget#tab_4 QSpinBox,
+QWidget#tab_4 QDoubleSpinBox {
+    background-color: #FFFFFF;
+    color: #1E293B;
+    border: 1px solid #CBD5E1;
+    border-radius: 4px;
+}
+
+/* APPLY BUTTON */
+QWidget#tab_4 QPushButton {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: 1px solid #1D4ED8;
+    border-radius: 5px;
+}
+
+QWidget#tab_4 QPushButton:hover {
+    background-color: #1D4ED8;
+}
+
+/* CHECKBOX */
+QWidget#tab_4 QCheckBox {
+    color: #334155;
+    background-color: transparent;
+}
+
+QWidget#tab_4 QCheckBox::indicator:checked {
+    background-color: #2563EB;
+    border: 1px solid #1D4ED8;
+}
+
+QWidget#tab_4 QCheckBox::indicator:unchecked {
+    background-color: #FFFFFF;
+    border: 1px solid #94A3B8;
+}
+
+/* INDICATION PANEL */
+QWidget#tab_4 QTextEdit,
+QWidget#tab_4 QTextBrowser {
+    background-color: #FFFFFF;
+    color: #334155;
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+}
+</string>
+   </property>
    <property name="currentIndex">
     <number>0</number>
    </property>
@@ -304,6 +664,9 @@
        <bold>true</bold>
       </font>
      </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgb(46, 125, 50)</string>
+     </property>
      <property name="text">
       <string>START</string>
      </property>
@@ -324,6 +687,9 @@
        <bold>true</bold>
       </font>
      </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgb(198, 40, 40)</string>
+     </property>
      <property name="text">
       <string>STOP</string>
      </property>
@@ -343,6 +709,9 @@
        <weight>75</weight>
        <bold>true</bold>
       </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgb(21, 101, 192)</string>
      </property>
      <property name="text">
       <string>SAVE DATA</string>
@@ -858,6 +1227,9 @@
        <bold>true</bold>
       </font>
      </property>
+     <property name="styleSheet">
+      <string notr="true">background-color: rgb(158, 158, 158)</string>
+     </property>
      <property name="text">
       <string>RESET</string>
      </property>
@@ -957,285 +1329,403 @@
     <attribute name="title">
      <string>Generate ECG Synthetic</string>
     </attribute>
-    <widget class="QLabel" name="label">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>10</y>
-       <width>131</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
-      </font>
-     </property>
-     <property name="text">
-      <string>Parameter Global</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_2">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>30</y>
-       <width>61</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Heart rate</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_3">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>60</y>
-       <width>49</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Fs</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_4">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>90</y>
-       <width>49</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Durasi</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_5">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>120</y>
-       <width>49</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>f napas</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_6">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>150</y>
-       <width>101</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Amplitudo noise</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_7">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>190</y>
-       <width>161</width>
-       <height>21</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>10</pointsize>
-      </font>
-     </property>
-     <property name="text">
-      <string>Parameter Tiap Gelombang</string>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="lineEdit">
-     <property name="geometry">
-      <rect>
-       <x>120</x>
-       <y>30</y>
-       <width>61</width>
-       <height>26</height>
-      </rect>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="lineEdit_2">
-     <property name="geometry">
-      <rect>
-       <x>120</x>
-       <y>60</y>
-       <width>61</width>
-       <height>26</height>
-      </rect>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="lineEdit_3">
-     <property name="geometry">
-      <rect>
-       <x>120</x>
-       <y>90</y>
-       <width>61</width>
-       <height>26</height>
-      </rect>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="lineEdit_4">
-     <property name="geometry">
-      <rect>
-       <x>120</x>
-       <y>120</y>
-       <width>61</width>
-       <height>26</height>
-      </rect>
-     </property>
-    </widget>
-    <widget class="QLineEdit" name="lineEdit_5">
-     <property name="geometry">
-      <rect>
-       <x>120</x>
-       <y>150</y>
-       <width>61</width>
-       <height>26</height>
-      </rect>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_8">
-     <property name="geometry">
-      <rect>
-       <x>190</x>
-       <y>30</y>
-       <width>49</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>bpm</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_9">
-     <property name="geometry">
-      <rect>
-       <x>190</x>
-       <y>60</y>
-       <width>49</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Hz</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_10">
-     <property name="geometry">
-      <rect>
-       <x>190</x>
-       <y>90</y>
-       <width>49</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>s</string>
-     </property>
-    </widget>
-    <widget class="QLabel" name="label_11">
-     <property name="geometry">
-      <rect>
-       <x>190</x>
-       <y>120</y>
-       <width>49</width>
-       <height>16</height>
-      </rect>
-     </property>
-     <property name="text">
-      <string>Hz</string>
-     </property>
-    </widget>
-    <widget class="QTableWidget" name="tableWidget">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>210</y>
-       <width>191</width>
-       <height>111</height>
-      </rect>
-     </property>
-     <property name="rowCount">
-      <number>6</number>
-     </property>
-     <property name="columnCount">
-      <number>4</number>
-     </property>
-     <row/>
-     <row/>
-     <row/>
-     <row/>
-     <row/>
-     <row/>
-     <column/>
-     <column/>
-     <column/>
-     <column/>
-    </widget>
     <widget class="QPushButton" name="pushButton">
      <property name="geometry">
       <rect>
-       <x>20</x>
-       <y>330</y>
-       <width>91</width>
-       <height>26</height>
+       <x>15</x>
+       <y>374</y>
+       <width>118</width>
+       <height>34</height>
       </rect>
      </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
      <property name="text">
-      <string>Generate</string>
+      <string>GENERATE</string>
      </property>
     </widget>
     <widget class="QPushButton" name="pushButton_2">
      <property name="geometry">
       <rect>
-       <x>120</x>
-       <y>330</y>
-       <width>91</width>
-       <height>26</height>
+       <x>143</x>
+       <y>374</y>
+       <width>122</width>
+       <height>34</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
      </property>
      <property name="text">
-      <string>Reset Default</string>
-     </property>
-    </widget>
-    <widget class="QWidget" name="plotGen" native="true">
-     <property name="geometry">
-      <rect>
-       <x>230</x>
-       <y>10</y>
-       <width>551</width>
-       <height>381</height>
-      </rect>
+      <string>RESET DEFAULT</string>
      </property>
     </widget>
     <widget class="QCheckBox" name="checkBox">
      <property name="geometry">
       <rect>
-       <x>390</x>
-       <y>410</y>
-       <width>181</width>
-       <height>24</height>
+       <x>15</x>
+       <y>416</y>
+       <width>250</width>
+       <height>22</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+      </font>
      </property>
      <property name="text">
       <string>Tampilkan Modulasi Napas</string>
      </property>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_12">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>12</y>
+       <width>250</width>
+       <height>190</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="title">
+      <string>Parameter Global</string>
+     </property>
+     <widget class="QLabel" name="label">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>30</y>
+        <width>110</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Heart Ratein</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit">
+      <property name="geometry">
+       <rect>
+        <x>125</x>
+        <y>28</y>
+        <width>85</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_2">
+      <property name="geometry">
+       <rect>
+        <x>215</x>
+        <y>28</y>
+        <width>85</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>bpm</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_3">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>61</y>
+        <width>110</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Fs</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_2">
+      <property name="geometry">
+       <rect>
+        <x>125</x>
+        <y>59</y>
+        <width>85</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_4">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>92</y>
+        <width>110</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Durasi</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_5">
+      <property name="geometry">
+       <rect>
+        <x>215</x>
+        <y>61</y>
+        <width>25</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Hz</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_3">
+      <property name="geometry">
+       <rect>
+        <x>125</x>
+        <y>90</y>
+        <width>85</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_6">
+      <property name="geometry">
+       <rect>
+        <x>215</x>
+        <y>92</y>
+        <width>25</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>s</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_8">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>123</y>
+        <width>110</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>f napas</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_4">
+      <property name="geometry">
+       <rect>
+        <x>125</x>
+        <y>121</y>
+        <width>85</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_9">
+      <property name="geometry">
+       <rect>
+        <x>215</x>
+        <y>123</y>
+        <width>25</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Hz</string>
+      </property>
+     </widget>
+     <widget class="QLabel" name="label_10">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>154</y>
+        <width>110</width>
+        <height>22</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Amplitudo Noise</string>
+      </property>
+     </widget>
+     <widget class="QLineEdit" name="lineEdit_5">
+      <property name="geometry">
+       <rect>
+        <x>125</x>
+        <y>152</y>
+        <width>85</width>
+        <height>26</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_13">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>214</y>
+       <width>250</width>
+       <height>148</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="title">
+      <string>Parameter Tiap Gelombang</string>
+     </property>
+     <widget class="QTableWidget" name="tableWidget">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>28</y>
+        <width>225</width>
+        <height>105</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_14">
+     <property name="geometry">
+      <rect>
+       <x>280</x>
+       <y>12</y>
+       <width>505</width>
+       <height>426</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="title">
+      <string>ECG Sintesis Hasil Generate</string>
+     </property>
+     <widget class="QWidget" name="widget_7" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>28</y>
+        <width>485</width>
+        <height>385</height>
+       </rect>
+      </property>
+     </widget>
     </widget>
    </widget>
    <widget class="QWidget" name="tab_4">
@@ -1245,15 +1735,15 @@
     <widget class="QLabel" name="label_12">
      <property name="geometry">
       <rect>
-       <x>20</x>
+       <x>15</x>
        <y>10</y>
-       <width>131</width>
-       <height>16</height>
+       <width>190</width>
+       <height>18</height>
       </rect>
      </property>
      <property name="font">
       <font>
-       <pointsize>10</pointsize>
+       <pointsize>9</pointsize>
        <weight>50</weight>
        <bold>false</bold>
       </font>
@@ -1265,11 +1755,16 @@
     <widget class="QLabel" name="label_13">
      <property name="geometry">
       <rect>
-       <x>200</x>
+       <x>220</x>
        <y>10</y>
-       <width>81</width>
-       <height>16</height>
+       <width>85</width>
+       <height>18</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+      </font>
      </property>
      <property name="text">
       <string>PR Interval</string>
@@ -1278,11 +1773,16 @@
     <widget class="QComboBox" name="comboBox">
      <property name="geometry">
       <rect>
-       <x>20</x>
+       <x>15</x>
        <y>30</y>
-       <width>161</width>
-       <height>26</height>
+       <width>190</width>
+       <height>30</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+      </font>
      </property>
      <item>
       <property name="text">
@@ -1338,21 +1838,26 @@
     <widget class="QLineEdit" name="lineEdit_6">
      <property name="geometry">
       <rect>
-       <x>200</x>
+       <x>220</x>
        <y>30</y>
-       <width>71</width>
-       <height>26</height>
+       <width>85</width>
+       <height>30</height>
       </rect>
      </property>
     </widget>
     <widget class="QLabel" name="label_14">
      <property name="geometry">
       <rect>
-       <x>290</x>
+       <x>320</x>
        <y>10</y>
        <width>81</width>
        <height>16</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+      </font>
      </property>
      <property name="text">
       <string>QT Interval</string>
@@ -1361,21 +1866,28 @@
     <widget class="QLineEdit" name="lineEdit_7">
      <property name="geometry">
       <rect>
-       <x>290</x>
+       <x>320</x>
        <y>30</y>
-       <width>71</width>
-       <height>26</height>
+       <width>85</width>
+       <height>30</height>
       </rect>
      </property>
     </widget>
     <widget class="QPushButton" name="pushButton_3">
      <property name="geometry">
       <rect>
-       <x>380</x>
+       <x>420</x>
        <y>30</y>
-       <width>81</width>
-       <height>26</height>
+       <width>85</width>
+       <height>30</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
      </property>
      <property name="text">
       <string>Apply</string>
@@ -1384,71 +1896,104 @@
     <widget class="QCheckBox" name="checkBox_2">
      <property name="geometry">
       <rect>
-       <x>480</x>
-       <y>30</y>
-       <width>171</width>
+       <x>525</x>
+       <y>32</y>
+       <width>255</width>
        <height>24</height>
       </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>9</pointsize>
+      </font>
      </property>
      <property name="text">
       <string>Overlay Sinyal Normal</string>
      </property>
     </widget>
-    <widget class="QLabel" name="label_15">
+    <widget class="QGroupBox" name="groupBox_15">
      <property name="geometry">
       <rect>
-       <x>600</x>
-       <y>60</y>
-       <width>131</width>
-       <height>21</height>
+       <x>15</x>
+       <y>80</y>
+       <width>510</width>
+       <height>358</height>
       </rect>
      </property>
      <property name="font">
       <font>
        <pointsize>10</pointsize>
-       <weight>50</weight>
-       <bold>false</bold>
+       <weight>75</weight>
+       <bold>true</bold>
       </font>
      </property>
-     <property name="text">
+     <property name="title">
+      <string>Gelombang QRS/Interval</string>
+     </property>
+     <widget class="QWidget" name="widget" native="true">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>30</y>
+        <width>490</width>
+        <height>315</height>
+       </rect>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_16">
+     <property name="geometry">
+      <rect>
+       <x>540</x>
+       <y>80</y>
+       <width>245</width>
+       <height>358</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>10</pointsize>
+       <weight>75</weight>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="title">
       <string>Keterangan Indikasi</string>
      </property>
-    </widget>
-    <widget class="QWidget" name="widget" native="true">
-     <property name="geometry">
-      <rect>
-       <x>20</x>
-       <y>70</y>
-       <width>501</width>
-       <height>361</height>
-      </rect>
-     </property>
-    </widget>
-    <widget class="QPlainTextEdit" name="plainTextEdit">
-     <property name="geometry">
-      <rect>
-       <x>530</x>
-       <y>90</y>
-       <width>251</width>
-       <height>341</height>
-      </rect>
-     </property>
-     <property name="readOnly">
-      <bool>true</bool>
-     </property>
-     <property name="plainText">
-      <string>Kondisi: ST elevation (STEMI)
-
-Ciri sinyal:
-- Segmen ST terangkat di atas garis dasar
-- Gelombang T cenderung melebar
-- Kompleks QRS relatif normal
-
-Kemungkinan indikasi:
-Sumbatan arteri koroner akut (serangan jantung).
-
-Catatan: visualisasi edukatif, bukan alat diagnosis klinis.</string>
-     </property>
+     <widget class="QTextEdit" name="textEdit">
+      <property name="geometry">
+       <rect>
+        <x>12</x>
+        <y>30</y>
+        <width>220</width>
+        <height>310</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>9</pointsize>
+        <weight>50</weight>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="html">
+       <string>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:'MS Shell Dlg 2'; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Kondisi: ST elevation (STEMI)&lt;/p&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ciri sinyal:&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;- Segmen ST terangkat di atas garis dasar&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;- Gelombang T cenderung melebar&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;- Kompleks QRS relatif normal&lt;/p&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Kemungkinan indikasi:&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Sumbatan arteri koroner akut (serangan jantung).&lt;/p&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Catatan: visualisasi edukatif, bukan alat diagnosis klinis.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+      </property>
+     </widget>
     </widget>
    </widget>
   </widget>
