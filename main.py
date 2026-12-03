@@ -466,7 +466,7 @@ def main():
     setup_tab4(win)
 
     # Menampilkan aplikasi
-    win.show()
+    win.showFullScreen()
 
     sys.exit(app.exec())
 
