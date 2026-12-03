@@ -226,7 +226,7 @@ def main():
     setup_tab3(win)
     setup_tab4(win)
 
-    win.show()              
+    win.showFullScreen()              
     sys.exit(app.exec())
 
 
