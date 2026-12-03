@@ -2,6 +2,7 @@
 import sys
 import numpy as np
 import pyqtgraph as pg
+
 from PySide6.QtWidgets import (
     QApplication,
     QWidget,
@@ -9,11 +10,15 @@ from PySide6.QtWidgets import (
     QTableWidgetItem,
     QSizePolicy
 )
+
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile
+
 from core import ecgsyn, dsp
 
+
 UI_FILE = "tab34.ui"
+
 
 # Nilai PR/QT indikatif untuk Tab 4 (detik)
 PR_QT = {
@@ -26,7 +31,11 @@ PR_QT = {
 
 # Menyimpan PlotWidget berdasarkan nama wadah
 plots = {}
+
+
+# ==================================================
 # FUNGSI MEMBUAT GRAFIK
+# ==================================================
 
 def add_plot(win, container_name, title=""):
 
@@ -67,7 +76,10 @@ def add_plot(win, container_name, title=""):
 
     return pw
 
+
+# ==================================================
 # TAB 3: GENERATE ECG SYNTHETIC
+# ==================================================
 
 def setup_tab3(win):
 
@@ -156,7 +168,9 @@ def setup_tab3(win):
     do_generate()
 
 
+# ==================================================
 # TAB 4: QRS VARIATION
+# ==================================================
 
 def setup_tab4(win):
 
@@ -225,7 +239,9 @@ def setup_tab4(win):
     update_qrs()
 
 
+# ==================================================
 # TAB 2: FILTER ECG
+# ==================================================
 
 def setup_tab2(win):
 
@@ -373,7 +389,9 @@ def setup_tab2(win):
     apply()
 
 
+# ==================================================
 # TAB 1: LIVE MEASUREMENT
+# ==================================================
 
 def setup_dummy(win):
 
@@ -409,7 +427,9 @@ def setup_dummy(win):
         )
 
 
+# ==================================================
 # MAIN PROGRAM
+# ==================================================
 
 def main():
 
