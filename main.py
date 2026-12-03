@@ -6,10 +6,11 @@ from PySide6.QtWidgets import (QApplication, QWidget, QVBoxLayout,
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile
 
-from core import ecgsyn
+from core import ecgsyn, dsp
 
 UI_FILE = "tab34.ui"   
 
+# Nilai PR/QT indikatif untuk ditampilkan di Tab 4 (detik)
 PR_QT = {
     "Normal sinus rhythm": ("0.16", "0.40"),
     "AV block derajat 1":  ("0.28", "0.40"),
@@ -17,7 +18,7 @@ PR_QT = {
     "Short QT":            ("0.16", "0.32"),
 }
 
-plots = {}  
+plots = {}   # simpan PlotWidget per nama wadah
 
 
 def add_plot(win, container_name, title=""):
@@ -39,12 +40,14 @@ def add_plot(win, container_name, title=""):
 
 # ---------- Tab 3: Generate ECG Synthetic ----------
 def setup_tab3(win):
+    # isi nilai default parameter global
     win.findChild(QWidget, "lineEdit").setText("60")     # Heart rate
     win.findChild(QWidget, "lineEdit_2").setText("256")  # Fs
     win.findChild(QWidget, "lineEdit_3").setText("10")   # Durasi
     win.findChild(QWidget, "lineEdit_4").setText("0.25") # f napas
     win.findChild(QWidget, "lineEdit_5").setText("0.0")  # Amplitudo noise
 
+    # isi tabel parameter PQRST
     tbl = win.findChild(QWidget, "tableWidget")
     tbl.setColumnCount(3)
     tbl.setRowCount(5)
@@ -65,6 +68,7 @@ def setup_tab3(win):
             noise = float(win.findChild(QWidget, "lineEdit_5").text())
         except ValueError:
             return
+        # baca parameter PQRST dari tabel
         th, a, b = [], [], []
         for r in range(5):
             th.append(float(tbl.item(r, 0).text()))
@@ -112,21 +116,84 @@ def setup_tab4(win):
     update_qrs()
 
 
-# ---------- grafik dummy Tab 1 & 2 ----------
+# ---------- Tab 2: Filter (fungsional) ----------
+def setup_tab2(win):
+    sb = win.findChild(QWidget, "spinBox")           # Sampling (Hz)
+    dlo = win.findChild(QWidget, "doubleSpinBox")    # Cutoff Low
+    dhi = win.findChild(QWidget, "doubleSpinBox_2")  # Cutoff High
+    sld = win.findChild(QWidget, "horizontalSlider") # Order / Taps
+    lblord = win.findChild(QWidget, "label_24")      # tampilan nilai order
+
+    def method():
+        if win.findChild(QWidget, "radioButton_7").isChecked():
+            return "IIR"
+        if win.findChild(QWidget, "radioButton_8").isChecked():
+            return "Cascade"
+        return "FIR"
+
+    def ftype():
+        if win.findChild(QWidget, "radioButton_10").isChecked():
+            return "HPF"
+        if win.findChild(QWidget, "radioButton_11").isChecked():
+            return "BPF"
+        if win.findChild(QWidget, "radioButton_12").isChecked():
+            return "BSF"
+        return "LPF"
+
+    cache = {}
+
+    def get_input(fs):
+        # ECG + derau: baseline wander 0.3 Hz + jala-jala 50 Hz + noise
+        if cache.get("fs") != fs:
+            t, clean = ecgsyn.generate("Normal sinus rhythm", hr=72, fs=fs, duration=4)
+            rng = np.random.default_rng(1)
+            noisy = (clean
+                     + 0.08 * np.sin(2 * np.pi * 0.3 * t)
+                     + 0.05 * np.sin(2 * np.pi * 50.0 * t)
+                     + 0.01 * rng.standard_normal(len(t)))
+            cache["fs"] = fs
+            cache["data"] = (t, noisy)
+        return cache["data"]
+
+    def apply():
+        fs = sb.value()
+        order = sld.value()
+        lblord.setText(str(order))
+        ft, m = ftype(), method()
+        t, noisy = get_input(fs)
+        y = dsp.filter_signal(noisy, fs, ft, m, dlo.value(), dhi.value(), order)
+        f, mag = dsp.frequency_response(fs, ft, m, dlo.value(), dhi.value(), order)
+        plots["widget_4"].clear()
+        plots["widget_4"].plot(t, noisy, pen=pg.mkPen("#9e9e9e", width=1))
+        plots["widget_5"].clear()
+        plots["widget_5"].plot(t, y, pen=pg.mkPen("#1d9e75", width=1))
+        pw = plots["widget_6"]
+        pw.clear()
+        pw.plot(f, mag, pen=pg.mkPen("#d85a30", width=2))
+        pw.setLabel("bottom", "Frek (Hz)")
+        pw.setLabel("left", "Mag (dB)")
+
+    def reset():
+        sb.setValue(500)
+        dlo.setValue(0.5)
+        dhi.setValue(40.0)
+        sld.setValue(31)
+        win.findChild(QWidget, "radioButton_6").setChecked(True)   # FIR
+        win.findChild(QWidget, "radioButton_9").setChecked(True)   # LPF
+        apply()
+
+    sld.valueChanged.connect(lambda _=None: apply())
+    win.findChild(QWidget, "pushButton_7").clicked.connect(apply)   # APPLY
+    win.findChild(QWidget, "pushButton_8").clicked.connect(reset)   # RESET
+    apply()
+
 def setup_dummy(win):
     t, raw = ecgsyn.generate("Normal sinus rhythm", hr=72, fs=250, duration=4, noise=0.01)
     _, clean = ecgsyn.generate("Normal sinus rhythm", hr=72, fs=250, duration=4)
-    for name, sig, col in [("widget_2", raw, "#1565c0"), ("widget_3", clean, "#1d9e75"),
-                           ("widget_4", raw, "#9e9e9e"), ("widget_5", clean, "#1d9e75")]:
-        pw = plots.get(name)
-        if pw:
-            pw.plot(t, sig, pen=pg.mkPen(col, width=1))
-    # respon frekuensi low-pass sederhana (dummy)
-    pw = plots.get("widget_6")
-    if pw:
-        f = np.linspace(0, 125, 200)
-        mag = 1.0 / np.sqrt(1 + (f / 40.0) ** 8)
-        pw.plot(f, mag, pen=pg.mkPen("#d85a30", width=2))
+    if plots.get("widget_2"):
+        plots["widget_2"].plot(t, raw, pen=pg.mkPen("#1565c0", width=1))
+    if plots.get("widget_3"):
+        plots["widget_3"].plot(t, clean, pen=pg.mkPen("#1d9e75", width=1))
 
 
 def main():
@@ -146,7 +213,6 @@ def main():
     win = loader.load(f)
     f.close()
 
-    # pasang semua grafik
     add_plot(win, "widget_2", "RAW ECG")
     add_plot(win, "widget_3", "Filtered ECG")
     add_plot(win, "widget_4", "Input ECG")
@@ -156,10 +222,11 @@ def main():
     add_plot(win, "widget", "Gelombang QRS/Interval")
 
     setup_dummy(win)
+    setup_tab2(win)
     setup_tab3(win)
     setup_tab4(win)
 
-    win.show()                
+    win.show()              
     sys.exit(app.exec())
 
 
