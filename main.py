@@ -1,6 +1,5 @@
 import sys
 import time
-import csv
 from collections import deque
 
 import numpy as np
@@ -131,21 +130,13 @@ def setup_live(win):
         timer.stop()
         lbl_stat.setText("● Berhenti")
 
-    def save():
-        fn = "ecg_%d.csv" % int(time.time())
-        try:
-            with open(fn, "w", newline="") as fcsv:
-                w = csv.writer(fcsv)
-                w.writerow(["sample", "ecg"])
-                for i, v in enumerate(buf):
-                    w.writerow([i, v])
-            lbl_stat.setText("● Tersimpan: " + fn)
-        except Exception as e:
-            lbl_stat.setText("● Gagal simpan: %s" % e)
+    def wire(name, fn):
+        w = win.findChild(QWidget, name)
+        if w is not None:
+            w.clicked.connect(fn)
 
-    win.findChild(QWidget, "pushButton_4").clicked.connect(start)   # START
-    win.findChild(QWidget, "pushButton_5").clicked.connect(stop)    # STOP
-    win.findChild(QWidget, "pushButton_6").clicked.connect(save)    # SAVE DATA
+    wire("pushButton_4", start)   # START
+    wire("pushButton_5", stop)    # STOP
 
     lbl_stat.setText("● Belum terhubung (tekan START)")
     redraw()
