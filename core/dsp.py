@@ -1,3 +1,18 @@
+"""
+core/dsp.py
+Perancangan & penerapan filter digital untuk Tab 2 (Filter).
+Mendukung LPF / HPF / BPF / BSF, metode FIR dan IIR (Butterworth),
+plus mode Cascade (HPF lalu LPF = band-pass), dan perhitungan
+respon frekuensi |H(f)|.
+
+Konvensi cutoff:
+  - LPF : lewatkan di bawah  Cutoff High  (pakai f_high)
+  - HPF : lewatkan di atas   Cutoff Low   (pakai f_low)
+  - BPF : lewatkan antara    Cutoff Low .. Cutoff High
+  - BSF : tolak   antara     Cutoff Low .. Cutoff High
+  - Cascade : HPF(Cutoff Low) kemudian LPF(Cutoff High)
+"""
+
 import numpy as np
 from scipy import signal
 
@@ -87,6 +102,23 @@ def frequency_response(fs, ftype, method, f_low, f_high, order, npts=1024):
         H *= h
     mag_db = 20.0 * np.log10(np.abs(H) + 1e-9)
     return w, mag_db
+
+
+def estimate_bpm(sig, fs):
+    """Perkirakan BPM dari sinyal ECG (sudah difilter) via deteksi puncak R.
+    Kembalikan nilai BPM (float) atau None kalau tak bisa dihitung."""
+    sig = np.asarray(sig, float)
+    if len(sig) < fs * 2:
+        return None
+    thr = np.mean(sig) + 1.5 * np.std(sig)
+    peaks, _ = signal.find_peaks(sig, height=thr, distance=int(0.3 * fs))
+    if len(peaks) < 2:
+        return None
+    rr = np.diff(peaks) / float(fs)          # interval antar-R (detik)
+    rr = rr[(rr > 0.3) & (rr < 2.0)]         # buang yang tak masuk akal
+    if len(rr) == 0:
+        return None
+    return 60.0 / np.median(rr)
 
 
 if __name__ == "__main__":
