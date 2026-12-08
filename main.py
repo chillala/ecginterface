@@ -1,4 +1,3 @@
-
 import sys
 import numpy as np
 import pyqtgraph as pg
@@ -13,14 +12,11 @@ from PySide6.QtWidgets import (
 
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile
-
+from PySide6.QtGui import QShortcut, QKeySequence
 from core import ecgsyn, dsp
-
 
 UI_FILE = "tab34.ui"
 
-
-# Nilai PR/QT indikatif untuk Tab 4 (detik)
 PR_QT = {
     "Normal sinus rhythm": ("0.16", "0.40"),
     "AV block derajat 1": ("0.28", "0.40"),
@@ -28,14 +24,7 @@ PR_QT = {
     "Short QT": ("0.16", "0.32"),
 }
 
-
-# Menyimpan PlotWidget berdasarkan nama wadah
 plots = {}
-
-
-# ==================================================
-# FUNGSI MEMBUAT GRAFIK
-# ==================================================
 
 def add_plot(win, container_name, title=""):
 
@@ -51,14 +40,9 @@ def add_plot(win, container_name, title=""):
     cont.layout().setContentsMargins(0, 0, 0, 0)
     cont.layout().setSpacing(0)
 
-    # Grafik tanpa judul internal
     pw = pg.PlotWidget()
-
-    # Warna dan grid grafik
     pw.setBackground("#FFFFFF")
     pw.showGrid(x=True, y=True, alpha=0.3)
-
-    # Grafik mengikuti ukuran wadah
     pw.setSizePolicy(
         QSizePolicy.Policy.Expanding,
         QSizePolicy.Policy.Expanding
@@ -69,18 +53,13 @@ def add_plot(win, container_name, title=""):
         QSizePolicy.Policy.Expanding
     )
 
-    # Memenuhi area wadah
     cont.layout().addWidget(pw, 1)
 
     plots[container_name] = pw
 
     return pw
 
-
-# ==================================================
 # TAB 3: GENERATE ECG SYNTHETIC
-# ==================================================
-
 def setup_tab3(win):
 
     # Parameter global
@@ -167,10 +146,7 @@ def setup_tab3(win):
     # Menampilkan grafik awal
     do_generate()
 
-
-# ==================================================
 # TAB 4: QRS VARIATION
-# ==================================================
 
 def setup_tab4(win):
 
@@ -238,10 +214,7 @@ def setup_tab4(win):
 
     update_qrs()
 
-
-# ==================================================
 # TAB 2: FILTER ECG
-# ==================================================
 
 def setup_tab2(win):
 
@@ -388,10 +361,7 @@ def setup_tab2(win):
 
     apply()
 
-
-# ==================================================
 # TAB 1: LIVE MEASUREMENT
-# ==================================================
 
 def setup_dummy(win):
 
@@ -426,10 +396,7 @@ def setup_dummy(win):
             pen=pg.mkPen("#1d9e75", width=1)
         )
 
-
-# ==================================================
 # MAIN PROGRAM
-# ==================================================
 
 def main():
 
@@ -485,11 +452,11 @@ def main():
     setup_tab3(win)
     setup_tab4(win)
 
-    # Menampilkan aplikasi
+    shortcut_keluar = QShortcut(QKeySequence("Escape"), win)
+    shortcut_keluar.activated.connect(win.close)
+
     win.showFullScreen()
-
     sys.exit(app.exec())
-
 
 if __name__ == "__main__":
     main()
