@@ -653,7 +653,7 @@ QWidget#tab_4 QTextBrowser {
       <rect>
        <x>10</x>
        <y>420</y>
-       <width>61</width>
+       <width>101</width>
        <height>30</height>
       </rect>
      </property>
@@ -674,9 +674,9 @@ QWidget#tab_4 QTextBrowser {
     <widget class="QPushButton" name="pushButton_5">
      <property name="geometry">
       <rect>
-       <x>73</x>
+       <x>120</x>
        <y>420</y>
-       <width>61</width>
+       <width>101</width>
        <height>30</height>
       </rect>
      </property>
@@ -692,29 +692,6 @@ QWidget#tab_4 QTextBrowser {
      </property>
      <property name="text">
       <string>STOP</string>
-     </property>
-    </widget>
-    <widget class="QPushButton" name="pushButton_6">
-     <property name="geometry">
-      <rect>
-       <x>137</x>
-       <y>420</y>
-       <width>81</width>
-       <height>30</height>
-      </rect>
-     </property>
-     <property name="font">
-      <font>
-       <pointsize>9</pointsize>
-       <weight>75</weight>
-       <bold>true</bold>
-      </font>
-     </property>
-     <property name="styleSheet">
-      <string notr="true">background-color: rgb(21, 101, 192)</string>
-     </property>
-     <property name="text">
-      <string>SAVE DATA</string>
      </property>
     </widget>
     <widget class="QGroupBox" name="groupBox_4">
