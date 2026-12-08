@@ -653,7 +653,7 @@ QWidget#tab_4 QTextBrowser {
       <rect>
        <x>10</x>
        <y>420</y>
-       <width>68</width>
+       <width>61</width>
        <height>30</height>
       </rect>
      </property>
@@ -674,9 +674,9 @@ QWidget#tab_4 QTextBrowser {
     <widget class="QPushButton" name="pushButton_5">
      <property name="geometry">
       <rect>
-       <x>80</x>
+       <x>73</x>
        <y>420</y>
-       <width>68</width>
+       <width>61</width>
        <height>30</height>
       </rect>
      </property>
@@ -697,9 +697,9 @@ QWidget#tab_4 QTextBrowser {
     <widget class="QPushButton" name="pushButton_6">
      <property name="geometry">
       <rect>
-       <x>150</x>
+       <x>137</x>
        <y>420</y>
-       <width>68</width>
+       <width>81</width>
        <height>30</height>
       </rect>
      </property>
