@@ -10,11 +10,18 @@ from PySide6.QtWidgets import (
     QWidget,
     QVBoxLayout,
     QTableWidgetItem,
-    QSizePolicy
+    QSizePolicy,
+    QAbstractButton,
+    QComboBox,
+    QLineEdit,
+    QSpinBox,
+    QDoubleSpinBox,
+    QSlider,
+    QTableWidget
 )
 
 from PySide6.QtUiTools import QUiLoader
-from PySide6.QtCore import QFile, QTimer
+from PySide6.QtCore import QFile, QTimer, Qt
 from PySide6.QtGui import QShortcut, QKeySequence
 
 from core import ecgsyn, dsp, acquire
@@ -22,7 +29,7 @@ from core import ecgsyn, dsp, acquire
 UI_FILE = "tab34.ui"
 
 # ---- Konfigurasi ESP32 ----
-SERIAL_PORT = "auto"           # "auto" = cari & pilih port ESP32 sendiri
+SERIAL_PORT = "auto"           
 SERIAL_BAUD = 115200
 FS_ESP = 250                   # HARUS sama dengan sampling rate di firmware ESP32
 
@@ -64,35 +71,77 @@ def setup_live(win):
 
     dev = acquire.SerialECG(SERIAL_PORT, SERIAL_BAUD)
     buf = deque([0.0] * (FS_ESP * 4), maxlen=FS_ESP * 4)   # tampung 4 detik
-    state = {"off": False, "last_nav": 0.0}
+    state = {"last_nav": 0.0, "last": 0.0, "ticks": 0,
+             "btn_prev": 1, "jsw_prev": 1}
 
     timer = QTimer(win)
+    raw_curve = pw_raw.plot([], [], pen=pg.mkPen("#1565c0", width=1))
+    filt_curve = pw_filt.plot([], [], pen=pg.mkPen("#1d9e75", width=1))
 
     def redraw():
         arr = np.asarray(buf, float)
         tx = np.arange(len(arr)) / FS_ESP
-        pw_raw.clear()
-        pw_raw.plot(tx, arr, pen=pg.mkPen("#1565c0", width=1))
+        raw_curve.setData(tx, arr)
         # filter band-pass 0.5-40 Hz untuk grafik "Filtered" + hitung BPM
         filt = dsp.filter_signal(arr, FS_ESP, "BPF", "IIR", 0.5, 40.0, 31)
-        pw_filt.clear()
-        pw_filt.plot(tx, filt, pen=pg.mkPen("#1d9e75", width=1))
+        filt_curve.setData(tx, filt)
         bpm = dsp.estimate_bpm(filt, FS_ESP)
         if bpm:
             lbl_bpm.setText(str(int(round(bpm))))
 
-    def navigate(sample):
-        # navigasi tab pakai joystick (konsol, tanpa touchscreen)
-        now = time.time()
-        if now - state["last_nav"] < 0.4:     # debounce
+    #navigasi konsol
+    FOCUS_TYPES = (QAbstractButton, QComboBox, QLineEdit, QSpinBox,
+                   QDoubleSpinBox, QSlider, QTableWidget)
+
+    def focusable_widgets():
+        cur = tabw.currentWidget()
+        if cur is None:
+            return []
+        return [w for w in cur.findChildren(QWidget)
+                if isinstance(w, FOCUS_TYPES)
+                and w.isVisible() and w.isEnabled()
+                and w.focusPolicy() != Qt.NoFocus]
+
+    def move_focus(forward=True):
+        ws = focusable_widgets()
+        if not ws:
             return
-        jx = sample["jx"]
-        if jx < 1000:                         # dorong kiri -> tab sebelumnya
-            tabw.setCurrentIndex(max(0, tabw.currentIndex() - 1))
-            state["last_nav"] = now
-        elif jx > 3000:                       # dorong kanan -> tab berikutnya
-            tabw.setCurrentIndex(min(tabw.count() - 1, tabw.currentIndex() + 1))
-            state["last_nav"] = now
+        cur = win.focusWidget()
+        idx = ws.index(cur) if cur in ws else -1
+        ws[(idx + (1 if forward else -1)) % len(ws)].setFocus()
+
+    def activate_focused():
+        w = win.focusWidget()
+        if isinstance(w, QComboBox):
+            w.setCurrentIndex((w.currentIndex() + 1) % max(1, w.count()))
+        elif isinstance(w, QAbstractButton):          
+            w.click()
+        elif isinstance(w, QSlider):
+            w.setValue(w.value() + max(1, w.singleStep()))
+
+    def navigate(sample):
+        now = time.time()
+        # arah joystick 
+        if now - state["last_nav"] >= 0.35:
+            jx, jy = sample["jx"], sample["jy"]
+            if jx < 1000:                     
+                tabw.setCurrentIndex(max(0, tabw.currentIndex() - 1))
+                state["last_nav"] = now
+            elif jx > 3000:                   
+                tabw.setCurrentIndex(min(tabw.count() - 1, tabw.currentIndex() + 1))
+                state["last_nav"] = now
+            elif jy < 1000:                   
+                move_focus(False)
+                state["last_nav"] = now
+            elif jy > 3000:                   
+                move_focus(True)
+                state["last_nav"] = now
+        if state["btn_prev"] == 1 and sample["btn"] == 0:
+            activate_focused()
+        if state["jsw_prev"] == 1 and sample["jsw"] == 0:
+            activate_focused()
+        state["btn_prev"] = sample["btn"]
+        state["jsw_prev"] = sample["jsw"]
 
     def tick():
         samples = dev.read_all()
@@ -103,14 +152,16 @@ def setup_live(win):
             return
         for s in samples:
             ecg = s["ecg"]
-            if ecg == -1:                     # elektroda lepas
-                state["off"] = True
-                buf.append(0.0)
+            if ecg == -1:                     # elektroda lepas: tahan nilai terakhir
+                buf.append(state["last"])
             else:
-                state["off"] = False
-                buf.append(float(ecg - 2048))  # pusatkan di 0 (ADC 12-bit)
-        lbl_stat.setText("● Elektroda LEPAS" if state["off"] else "● Connected")
-        redraw()
+                v = float(ecg - 2048)        
+                buf.append(v)
+                state["last"] = v
+        lbl_stat.setText("● Connected: " + str(dev.port))
+        state["ticks"] += 1
+        if state["ticks"] % 3 == 0:           
+            redraw()
         navigate(samples[-1])
 
     timer.timeout.connect(tick)
@@ -121,7 +172,7 @@ def setup_live(win):
                 lbl_stat.setText("● " + dev.error)
                 return
         lbl_stat.setText("● Connected: " + str(dev.port))
-        timer.start(40)                       # ~25 fps
+        timer.start(30)                       
 
     def stop():
         timer.stop()
@@ -132,8 +183,8 @@ def setup_live(win):
         if w is not None:
             w.clicked.connect(fn)
 
-    wire("pushButton_4", start)   # START
-    wire("pushButton_5", stop)    # STOP
+    wire("pushButton_4", start)   
+    wire("pushButton_5", stop)    
 
     lbl_stat.setText("● Belum terhubung (tekan START)")
     redraw()
