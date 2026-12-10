@@ -54,10 +54,7 @@ def add_plot(win, container_name, title=""):
     plots[container_name] = pw
     return pw
 
-
-# ==================================================
 # TAB 1: LIVE MEASUREMENT (baca ESP32)
-# ==================================================
 def setup_live(win):
     lbl_bpm = win.findChild(QWidget, "label_16")      # angka BPM
     lbl_stat = win.findChild(QWidget, "label_19")     # status koneksi
@@ -141,10 +138,7 @@ def setup_live(win):
     lbl_stat.setText("● Belum terhubung (tekan START)")
     redraw()
 
-
-# ==================================================
 # TAB 2: FILTER ECG
-# ==================================================
 def setup_tab2(win):
     sb = win.findChild(QWidget, "spinBox")
     dlo = win.findChild(QWidget, "doubleSpinBox")
@@ -214,10 +208,7 @@ def setup_tab2(win):
     win.findChild(QWidget, "pushButton_8").clicked.connect(reset)
     apply()
 
-
-# ==================================================
 # TAB 3: GENERATE ECG SYNTHETIC
-# ==================================================
 def setup_tab3(win):
     win.findChild(QWidget, "lineEdit").setText("60")
     win.findChild(QWidget, "lineEdit_2").setText("256")
@@ -263,10 +254,7 @@ def setup_tab3(win):
     win.findChild(QWidget, "pushButton").clicked.connect(do_generate)
     do_generate()
 
-
-# ==================================================
 # TAB 4: QRS VARIATION
-# ==================================================
 def setup_tab4(win):
     combo = win.findChild(QWidget, "comboBox")
     txt = win.findChild(QWidget, "textEdit")
@@ -292,10 +280,7 @@ def setup_tab4(win):
     combo.setCurrentText("ST elevation (STEMI)")
     update_qrs()
 
-
-# ==================================================
 # MAIN PROGRAM
-# ==================================================
 def main():
     app = QApplication(sys.argv)
 
