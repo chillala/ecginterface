@@ -388,7 +388,7 @@ QWidget#tab_4 QTextBrowser {
 </string>
    </property>
    <property name="currentIndex">
-    <number>0</number>
+    <number>3</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -1425,7 +1425,7 @@ p, li { white-space: pre-wrap; }
       <rect>
        <x>480</x>
        <y>10</y>
-       <width>118</width>
+       <width>141</width>
        <height>31</height>
       </rect>
      </property>
@@ -1443,9 +1443,9 @@ p, li { white-space: pre-wrap; }
     <widget class="QPushButton" name="pushButton_2">
      <property name="geometry">
       <rect>
-       <x>600</x>
+       <x>630</x>
        <y>10</y>
-       <width>122</width>
+       <width>141</width>
        <height>31</height>
       </rect>
      </property>
