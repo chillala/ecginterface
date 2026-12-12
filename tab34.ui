@@ -388,7 +388,7 @@ QWidget#tab_4 QTextBrowser {
 </string>
    </property>
    <property name="currentIndex">
-    <number>1</number>
+    <number>3</number>
    </property>
    <widget class="QWidget" name="tab">
     <attribute name="title">
@@ -1026,7 +1026,7 @@ QWidget#tab_4 QTextBrowser {
        <string>31</string>
       </property>
       <property name="alignment">
-       <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+       <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
       </property>
      </widget>
      <widget class="QSlider" name="horizontalSlider">
@@ -1795,7 +1795,7 @@ li.checked::marker { content: &quot;\2612&quot;; }
         <x>10</x>
         <y>28</y>
         <width>485</width>
-        <height>171</height>
+        <height>341</height>
        </rect>
       </property>
      </widget>

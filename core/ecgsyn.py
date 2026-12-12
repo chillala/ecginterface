@@ -1,7 +1,20 @@
+"""
+core/ecgsyn.py
+Generator ECG sintetis model McSharry (dynamical model) + integrator RK4.
+Hasil port dari referensi 12-lead (nafilaac) yang aslinya ditulis dalam C
+untuk STM32; di sini disederhanakan ke 1-lead dan dibersihkan untuk Python.
+
+Dipakai oleh:
+  - Tab 3 (Generate ECG Synthetic)  -> generate(...) dari parameter pengguna
+  - Tab 4 (QRS Variation)           -> generate(condition=...) + KETERANGAN
+"""
+
 import numpy as np
 
 _PI = np.pi
 
+# Parameter dasar PQRST (set standar McSharry), sudut dalam derajat.
+# Urutan: P, Q, R, S, T
 _BASE_THETA = [-70.0, -15.0, 0.0, 15.0, 100.0]
 _BASE_A     = [1.2, -5.0, 30.0, -7.5, 0.75]
 _BASE_B     = [0.25, 0.10, 0.10, 0.10, 0.40]
@@ -103,6 +116,19 @@ def _preset(condition):
 
 def default_hr(condition):
     return _DEFAULT_HR.get(condition, 60)
+
+
+def preset_pqrst(condition):
+    """Kembalikan 5 baris (wave, theta_deg, a, b) P-Q-R-S-T untuk ditampilkan
+    di tabel parameter (hanya tampilan)."""
+    th, a, b = _preset(condition)
+    deg = np.degrees(th)
+    names = ["P", "Q", "R", "S", "T"]
+    rows = []
+    for i in range(5):
+        rows.append((names[i], round(float(deg[i]), 1),
+                     round(float(a[i]), 2), round(float(b[i]), 2)))
+    return rows
 
 
 def generate(condition="Normal sinus rhythm", hr=None, fs=256, duration=10.0,
